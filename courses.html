@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Enroll in Elite Atom Pro's digital courses to build skills and grow online."/>
+  <title>Courses | Elite Atom Pro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="https://i.postimg.cc/X7yt0TYB/generalbranding-jpg.jpg" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <img src="https://i.postimg.cc/X7yt0TYB/generalbranding-jpg.jpg" alt="Elite Atom Pro" class="logo" />
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="courses.html" class="active">Courses</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Courses Section -->
+  <section class="container" style="padding: 60px 20px;">
+    <h1>My Courses</h1>
+
+    <div class="course-list">
+      <!-- Course 1 -->
+      <div class="course-item">
+        <img src="https://i.postimg.cc/tg0qj3bp/websitecreation-jpg.jpg" alt="Web Dev Course" />
+        <div class="course-details">
+          <h2>Learn How to Create a Website from Scratch</h2>
+          <p>Build modern websites with HTML, CSS, and JavaScript from the ground up.</p>
+          <p><strong>Price:</strong> ₦10,000</p>
+          <button onclick="payWithPaystack1()">Enroll Now</button>
+        </div>
+      </div>
+
+      <!-- Course 2 -->
+      <div class="course-item">
+        <img src="https://i.postimg.cc/hGxGzCsX/course1.jpg" alt="Ghostwriting Course" />
+        <div class="course-details">
+          <h2>Professional Ghostwriting Service</h2>
+          <p>Master the art of writing and get paid for crafting powerful stories for clients.</p>
+          <p><strong>Price:</strong> ₦15,000</p>
+          <button onclick="payWithPaystack2()">Enroll Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <h2>Get updates and stay connected</h2>
+    <form>
+      <input type="email" placeholder="Enter your email" required />
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Elite Atom Pro. All rights reserved.</p>
+    <p>
+      <a href="privacy.html">Privacy Policy</a> |
+      <a href="terms.html">Terms</a> |
+      <a href="refund.html">Refund</a>
+    </p>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/2348160785285" class="whatsapp-float" target="_blank">
+    <img src="https://i.postimg.cc/NFPtPTbh/contactus-jpg.jpg" alt="Chat on WhatsApp" />
+  </a>
+
+  <!-- Scripts -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script>
+    function payWithPaystack1() {
+      var handler = PaystackPop.setup({
+        key: 'pk_live_4c1b8a520c665191d48666564fd19e11feadb30e',
+        email: 'mutiuhammed60@gmail.com',
+        amount: 1000000, // kobo
+        currency: 'NGN',
+        callback: function(response){
+          alert('Payment complete! Reference: ' + response.reference);
+        },
+        onClose: function(){
+          alert('Transaction was not completed.');
+        }
+      });
+      handler.openIframe();
+    }
+
+    function payWithPaystack2() {
+      var handler = PaystackPop.setup({
+        key: 'pk_live_4c1b8a520c665191d48666564fd19e11feadb30e',
+        email: 'mutiuhammed60@gmail.com',
+        amount: 1500000, // kobo
+        currency: 'NGN',
+        callback: function(response){
+          alert('Payment complete! Reference: ' + response.reference);
+        },
+        onClose: function(){
+          alert('Transaction was not completed.');
+        }
+      });
+      handler.openIframe();
+    }
+  </script>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
